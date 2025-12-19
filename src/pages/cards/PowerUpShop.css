@@ -1,0 +1,247 @@
+/*body{
+  overflow-y: auto;
+}
+.shop-container {
+    background: linear-gradient(to bottom, #000428, #004e92);
+  }
+  
+  .font-arcade {
+    font-family: "Press Start 2P", cursive;
+  }
+  
+  
+  
+  .text-neon-pink {
+    color: #ff00e6;
+    text-shadow: 0 0 8px #ff00e6, 0 0 16px #ff00e6, 0 0 24px #ff00e6;
+  }
+  
+  .text-neon-green {
+    color: #0aff99;
+    text-shadow: 0 0 8px #0aff99, 0 0 16px #0aff99, 0 0 24px #0aff99;
+  }
+  
+  .text-neon-yellow {
+    color: #fffb00;
+    text-shadow: 0 0 8px #fffb00, 0 0 16px #fffb00, 0 0 24px #fffb00;
+  }
+  
+  .flicker {
+    animation: flicker 1.5s infinite;
+  }
+  
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+  
+  .card-wrapper {
+  position: relative;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.asteroid-card-img {
+  width: 260px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 30px rgba(255,120,0,0.6));
+}
+
+.card-content {
+  position: absolute;
+  top: 30px;
+  width: 260px;
+  text-align: center;
+  color: white;
+  pointer-events: none;
+}
+
+  .grid > div {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #0aff99, 0 0 24px #0aff99, 0 0 36px #0aff99;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .grid > div:hover {
+    transform: scale(1.1);
+    /*box-shadow: 0 0 16px #ff00e6, 0 0 32px #ff00e6, 0 0 48px #ff00e6;*/
+  
+  
+/* =========================
+   GLOBAL RESET
+   ========================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   SHOP BACKGROUND
+   ========================= */
+.shop-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+
+  background-size: cover;          /* 🔥 fills entire screen */
+  background-position: center;     /* 🔥 centers image */
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   DARK OVERLAY
+   ========================= */
+.overlay-background {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* =========================
+   CONTENT ABOVE OVERLAY
+   ========================= */
+.shop-container > *:not(.overlay-background) {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================
+   FONTS
+   ========================= */
+.font-arcade {
+  font-family: "Press Start 2P", cursive;
+}
+
+/* =========================
+   NEON TEXT
+   ========================= */
+.text-neon-pink {
+  color: #ff00e6;
+  text-shadow: 0 0 8px #ff00e6, 0 0 16px #ff00e6, 0 0 24px #ff00e6;
+}
+
+.text-neon-green {
+  color: #0aff99;
+  text-shadow: 0 0 8px #0aff99, 0 0 16px #0aff99, 0 0 24px #0aff99;
+}
+
+.text-neon-yellow {
+  color: #fffb00;
+  text-shadow: 0 0 8px #fffb00, 0 0 16px #fffb00, 0 0 24px #fffb00;
+}
+
+/* =========================
+   TITLE FLICKER
+   ========================= */
+.flicker {
+  animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* =========================
+   CARD WRAPPER
+   ========================= */
+.card-wrapper {
+  position: relative;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* =========================
+   BASE POWER CARD IMAGE
+   ========================= */
+.power-card-img {
+  width: 260px;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+/* Hover lift */
+.card-wrapper:hover .power-card-img {
+  transform: translateY(-12px) scale(1.07);
+}
+
+/* =========================
+   CARD TEXT CONTENT
+   ========================= */
+.card-content {
+  position: absolute;
+  top: 38px;
+  width: 260px;
+  text-align: justify;
+  color: rgb(247, 171, 8);
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(137, 0, 228, 0.596);
+}
+
+.card-title {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  margin: 0 10px 12px;
+}
+
+.card-coins {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* =========================
+   CARD VARIANTS (4 POWERS)
+   ========================= */
+
+/* ASTEROID POWER */
+.card-asteroid .power-card-img {
+  filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.65));
+}
+
+/* COSMIC REVEAL */
+.card-cosmic .power-card-img {
+  filter: drop-shadow(0 0 34px rgba(0, 200, 255, 0.7));
+}
+
+/* PLANET BOOST */
+.card-planet .power-card-img {
+  filter: drop-shadow(0 0 32px rgba(0, 255, 140, 0.65));
+}
+
+/* DIMENSIONAL ECHO */
+.card-echo .power-card-img {
+  filter: drop-shadow(0 0 38px rgba(140, 0, 255, 0.75));
+}
+
+/* =========================
+   GRID HOVER ENHANCEMENT
+   ========================= */
+.grid > div:hover {
+  transform: scale(1.08);
+}

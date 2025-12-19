@@ -1,0 +1,238 @@
+{/*import React, { useEffect, useState } from "react";
+import {useUserContext} from "../context/UserContext";
+import endpoints from "../../utils/APIendpoints";
+import { useNavigate } from "react-router-dom";
+import PowerUpShopView from "./PowerUpShopView";
+import "./PowerUpShop.css"; 
+
+const PowerUpShop = () => {
+  const [cards, setCards] = useState({ cardList: [], loaded: true });
+  const [userCoins, setUserCoins] = useState(0);
+  const [updateState, setUpdateState] = useState(false);
+  const [gameLive, setGameLive] = useState(true);
+  const refreshUpdateState = () => {
+    setUpdateState(!updateState);
+  };
+
+
+  const navigate = useNavigate();
+  const context = useUserContext();
+
+  const getCards = () => {
+    setCards({ ...cards, loaded: false });
+
+    fetch(endpoints.CARDS, {
+      headers: {
+        Authorization: `Token ${context.token || localStorage.getItem("fictionary_token")}`,
+      },
+    }).then((res) => {
+      if (res.status === 401) {
+        context.logout();
+        navigate("/signin?redirected=true");
+        return;
+      }
+      res.json().then((res) => {
+        if (res.game_not_live) {
+          setGameLive(false);
+          navigate("/?redirected=true");
+        } else {
+          setCards({
+            cardList: res.cards,
+            loaded: true,
+          });
+        }
+      });
+    });
+  };
+
+  const getUserCoins = () => {
+    fetch(endpoints.GET_USER_COINS, {
+      headers: {
+        Authorization: `Token ${context.token || localStorage.getItem("fictionary_token")}`,
+      },
+    }).then((res) => {
+      if (res.status === 401) {
+        context.logout();
+        navigate("/sign-in?redirected=true");
+        return;
+      }
+      res.json().then((res) => {
+        setUserCoins(res.coins);
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (gameLive) {
+      getCards();
+      getUserCoins();
+    } else {
+      navigate("/?redirected=true");
+    }
+  }, [context.token, updateState, gameLive]);
+
+  const cardItems =
+    cards.cardList.length !== 0 ? (
+      cards.cardList.map((card, index) => (
+        <PowerUpShopView  card={card} refreshUpdateState={refreshUpdateState} />
+      ))
+    ) : (
+      <p className="text-white text-lg font-pixel text-center">No Power-Ups Available</p>
+    );
+
+  return (
+    <div className="shop-container bg-gradient-to-b from-blue-950 via-purple-950 to-black min-h-screen flex flex-col items-center p-8">
+      <h1 className="xl:text-4xl sm:text-2xl md:text-3xl lg:text-3xl text-neon-pink flicker mb-4 font-arcade text-neon-yellow">Power-Up Shop</h1>
+      <h2 className="xl:text-3xl sm:text-2xl md:text-3xl lg:text-3xl text-neon-green mb-8 font-pixel">
+        Coins: <span className="text-neon-yellow">{userCoins}</span>
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl justify-center items-center">
+        {cardItems}
+      </div>
+    </div>
+  );
+};
+
+export default PowerUpShop;*/}
+
+import React, { useEffect, useState } from "react";
+import {useUserContext} from "../context/UserContext";
+import endpoints from "../../utils/APIendpoints";
+import { useNavigate } from "react-router-dom";
+import PowerUpShopView from "./PowerUpShopView";
+import "./PowerUpShop.css";
+import bgps from "/assets/bgps.jpg";
+
+const PowerUpShop = () => {
+  const [cards, setCards] = useState({ cardList: [], loaded: false });
+  const [userCoins, setUserCoins] = useState(0);
+  const [updateState, setUpdateState] = useState(false);
+  const [gameLive, setGameLive] = useState(true);
+
+  const refreshUpdateState = () => {
+    setUpdateState((prev) => !prev);
+  };
+
+  const navigate = useNavigate();
+  const context = useUserContext();
+
+  const getCards = () => {
+    setCards((prev) => ({ ...prev, loaded: false }));
+
+    fetch(endpoints.CARDS, {
+      headers: {
+        Authorization: `Token ${
+          context.token || localStorage.getItem("fictionary_token")
+        }`,
+      },
+    })
+      .then((res) => {
+        if (res.status === 401) {
+          context.logout();
+          navigate("/signin?redirected=true");
+          return null;
+        }
+        return res.json();
+      })
+      .then((res) => {
+        if (!res) return;
+
+        if (res.game_not_live) {
+          setGameLive(false);
+          navigate("/?redirected=true");
+          return;
+        }
+
+        setCards({
+          cardList: Array.isArray(res.cards) ? res.cards : [],
+          loaded: true,
+        });
+      })
+      .catch(() => {
+        setCards({ cardList: [], loaded: true });
+      });
+  };
+
+  const getUserCoins = () => {
+    fetch(endpoints.GET_USER_COINS, {
+      headers: {
+        Authorization: `Token ${
+          context.token || localStorage.getItem("fictionary_token")
+        }`,
+      },
+    })
+      .then((res) => {
+        if (res.status === 401) {
+          context.logout();
+          navigate("/signin?redirected=true");
+          return null;
+        }
+        return res.json();
+      })
+      .then((res) => {
+        if (res && typeof res.coins === "number") {
+          setUserCoins(res.coins);
+        }
+      });
+  };
+
+  useEffect(() => {
+    if (!context.token) return;
+
+    if (gameLive) {
+      getCards();
+      getUserCoins();
+    } else {
+      navigate("/?redirected=true");
+    }
+  }, [context.token, updateState, gameLive]);
+
+  const cardItems =
+    cards.loaded && cards.cardList.length > 0 ? (
+      cards.cardList.map((card, index) => {
+        if (!card || !card.type) return null;
+
+        return (
+          <PowerUpShopView
+            key={card.index ?? index}
+            card={card}
+            refreshUpdateState={refreshUpdateState}
+          />
+        );
+      })
+    ) : (
+      <p className="text-white text-lg font-pixel text-center">
+        No Power-Ups Available
+      </p>
+    );
+
+  return (
+    <div className="shop-container bg-gradient-to-b from-blue-950 via-purple-950 to-black flex flex-col items-center ">
+      <h1 className="xl:text-4xl sm:text-2xl md:text-3xl lg:text-3xl text-neon-pink flicker mb-4 font-arcade text-neon-yellow">
+        Power-Up Shop
+      </h1>
+
+    <div
+             className="bg-dark-blue w-screen h-screen flex flex-col relative overlay"
+             style={{
+               backgroundImage: `url(${bgps})`,
+               backgroundSize: "contain",
+               backgroundPosition: "top center",
+               backgroundRepeat: "no-repeat",
+               margin: 0,
+             }}
+           >
+
+      <h2 className="xl:text-3xl sm:text-2xl md:text-3xl lg:text-3xl text-neon-green mb-8 font-pixel">
+        Coins: <span className="text-neon-yellow">{userCoins}</span>
+      </h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl justify-center items-center">
+        {cardItems}
+      </div>
+    </div>
+    </div>
+  );
+};
+
+export default PowerUpShop;
